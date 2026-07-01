@@ -1,0 +1,14 @@
+# Local build outputs
+build/
+dist/
+out/
+*.log
+
+# Large vendor/resource archives kept locally.
+*.zip
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
