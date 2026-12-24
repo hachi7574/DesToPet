@@ -1,14 +1,20 @@
-# Local build outputs
-build/
-dist/
-out/
-*.log
-
-# Large vendor/resource archives kept locally.
 *.zip
-
-# OS/editor files
-.DS_Store
-Thumbs.db
-.vscode/
-
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.exe
+*.log
+__pycache__/
+*.py[cod]
+node_modules/
+build/
+/output/mini-tv-v15/
+/output/mini-tv-v16/src/package/
+/output/mini-tv-v16/src/*.png
+/output/mini-tv-v16/src/model-*.json
+/output/mini-tv-v16/src/bundle.js
+/output/mini-tv-v16/src/compiled.js
+/当前文件清单.json
+/迁移清单.json

@@ -1,0 +1,6 @@
+const fs=require('fs')
+const main=fs.readFileSync('app.js','utf8').replace('/*studio*/',()=>['studio.js','uiShape.js','multi.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n'))
+fs.writeFileSync('compiled.js',main)
+require('child_process').execFileSync('./package/esbuild.exe',['compiled.js','--bundle','--alias:three=./package/build/three.module.min.js','--minify','--outfile=bundle.js','--legal-comments=none'])
+const read=f=>fs.readFileSync(f,'utf8')
+fs.writeFileSync('../kit/FDM/白色小电视-V16-FDM-FDM螺钉版.html',read('index.html').replace('/*bundle*/',()=>'/* '+read('package/LICENSE')+' */\n'+read('bundle.js').replace(/<\/script/ig,'<\\/script')))

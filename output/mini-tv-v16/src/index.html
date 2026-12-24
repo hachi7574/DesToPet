@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>白色小电视 V16-FDM · FDM螺钉版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px "Microsoft YaHei UI","PingFang SC",sans-serif;color:#232c34;background:#f9f9f8;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}button,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;cursor:pointer;padding:9px 12px;border-radius:10px;white-space:nowrap;transition:background .16s}button:hover{background:#ebeeef}button.on{background:#28333c;color:white}button:focus-visible{outline:2px solid #16a7b9}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}header,.row,nav,footer,.line{display:flex;align-items:center}header{height:66px;padding:0 24px;gap:9px;background:#fff;border-bottom:1px solid #e4e5e4}h1{font-size:18px;letter-spacing:.4px;margin:0}header small{font-size:13px;color:#758089;border-left:1px solid #ddd;padding-left:14px;margin-left:6px}.grow{flex:1}.brand{background:#28333c;border-radius:11px;padding:5px;width:36px;height:36px;margin-right:3px}main{display:flex;min-height:0;flex:1}#stage{position:relative;min-width:0;flex:1;background:radial-gradient(ellipse at 43% 30%,#faf9f7,#edeae7 74%,#e7e4e0)}canvas{display:block;outline:0;cursor:grab;width:100%;height:100%;touch-action:none}canvas:active{cursor:grabbing}
+nav,footer,#zoom{background:rgba(255,255,255,.88);border:1px solid #ffffffb0;box-shadow:0 4px 18px #39312c0c,0 1px 3px #39312c0c;position:absolute;border-radius:15px;padding:5px;gap:3px;backdrop-filter:blur(14px)}
+nav{top:20px;left:22px}nav button{padding:8px 15px;font-size:13px}footer{bottom:40px;left:50%;transform:translateX(-50%)}footer button{padding:11px 16px}footer i{width:1px;height:19px;background:#ddd;margin:0 4px}#zoom{right:18px;bottom:40px;display:grid}#zoom button{padding:9px}#hint{text-align:center;position:absolute;bottom:12px;left:0;width:100%;font-size:12px;letter-spacing:.35px;color:#687176;pointer-events:none}aside{width:292px;overflow:auto;background:#fff;border-left:1px solid #e1e3e3;padding:0 21px 16px}section{padding:20px 0;border-bottom:1px solid #eceeee}section:last-child{border:0}h2{font-size:15px;margin:0;font-weight:600}section .row{justify-content:space-between}.sub{color:#737f87;font-size:12px;line-height:1.7;margin:8px 0 0}.val{font:600 15px Arial;color:#12788a}input[type=range]{accent-color:#167e8e;width:100%;margin:15px 0 4px;cursor:pointer}.line{justify-content:space-between;font-size:12px;color:#77828a}.mini{padding:5px 7px;font-size:12px;color:#187689}.switch{padding:4px;width:36px;border-radius:18px;background:#c4c9cb;justify-content:flex-start}.switch:after{content:"";width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002}.switch.on{background:#178799;justify-content:flex-end}.parts{display:grid;gap:2px;margin:10px -6px}.part{display:flex;align-items:center;border-radius:10px}.part:hover{background:#f5f6f7}.part.active{background:#e2f4f6;color:#156a79}.part.off{opacity:.45}.part .name{flex:1;justify-content:start;padding:9px 10px;font-size:13px;gap:11px}.name:before{content:"";width:13px;height:13px;border-radius:50%;background:var(--sw,#f7f5f0);border:1px solid #0002}.part .eye{color:#73808b;padding:9px}.part button:hover{background:#00000006}.note{background:#f5f7f7;border-radius:13px;padding:14px;margin-top:14px;font-size:13px}.note button{margin-top:6px}#status{position:absolute;inset:42% 8% auto;text-align:center;color:#556068;pointer-events:none}[hidden]{display:none!important}#close{display:none}
+@media(max-width:930px){aside{position:absolute;right:0;top:60px;bottom:0;z-index:5;box-shadow:-10px 8px 32px #0001}#close{display:inline-flex}header{height:60px;padding:0 12px;gap:5px}header small{display:none}header button{padding:10px}nav{top:14px;left:14px}footer button{padding:10px 12px}}
+@media(max-width:600px){header button span{display:none}h1{font-size:16px}header{gap:1px}.brand{width:32px;height:32px;margin-right:8px}nav{left:50%;transform:translateX(-50%)}nav button{padding:8px 12px}#zoom{display:none}footer button{padding:10px;font-size:13px}footer{bottom:44px}#hint{font-size:11px;bottom:16px}}
+@media(max-height:540px){header{height:48px}nav{top:6px;left:8px;transform:none}footer,#zoom{bottom:6px}#hint{display:none}nav button,footer button{padding:6px 10px}aside{top:48px}}
+h1 b{font:700 11px Arial;color:#166a77;background:#e1f3f4;border-radius:6px;padding:4px 6px;vertical-align:3px;margin-left:4px}
+#res{font:600 13px Arial;color:#176f80}.specs{font:13px Arial,sans-serif;background:#f5f7f7;padding:11px 13px;border-radius:10px;margin:10px 0 12px}.specs strong{letter-spacing:.3px}.specs span{font-size:12px;color:#66727c}.specs .row{margin-top:6px}.options{font-size:13px;margin-top:8px}#mod{margin-top:12px;color:#106a78;width:100%;background:#e6f5f5;font-size:13px}#mod:hover{background:#daf0f2}#mod.on{background:#166f7c;color:white}section{padding:15px 0}input[type=range]{margin:8px 0 2px}.part .name,.part .eye{padding-top:6px;padding-bottom:6px}.parts{gap:0}.note{margin-top:4px;padding:11px}#hint{padding:0 8px}#zoom{bottom:51px}nav button{padding:8px 12px}
+@media(max-height:860px){section{padding:11px 0}.specs{padding:9px 11px;margin:7px 0 8px}.specs .row{margin-top:4px}.part .name,.part .eye{padding-top:4px;padding-bottom:4px}.options{margin-top:6px}#mod{margin-top:8px;padding:7px}.note .sub{margin:4px 0 0}.parts{margin:6px -6px}}
+@media(max-width:560px){nav button{padding:7px 9px}#hint{font-size:10px}header{padding:0 7px}}
+@media(max-width:350px){nav button{padding:7px 7px}header button{padding:7px}}
+#info{position:sticky;top:0;background:#fff;z-index:1;padding:6px 0}#info .note{background:#eaf5f5}.parts{margin-top:12px}footer button{padding:10px 12px}.part .name{font-size:13px}#hint{font-size:11px}@media(max-width:700px){footer button{padding:8px 7px;font-size:12px;gap:3px}footer svg,footer i{display:none}footer{bottom:39px}nav button{padding:7px 8px}#zoom{display:none}header button span{display:none}}@media(max-width:1120px){#zoom{bottom:115px}}@media(max-width:465px){nav button{padding:7px 5px;font-size:12px}nav{gap:1px}}@media(max-width:350px){nav button{padding:7px 3px;font-size:11px}}@media(max-width:540px){nav{gap:0;padding:3px}nav button{font-size:12px;padding:8px 5px}}@media(max-width:370px){nav button{padding:7px 4px;font-size:11px}}
+#tools,.bar,.toolsrow{display:flex;gap:4px;align-items:center}
+#tools{background:#f0f3f3;padding:4px;border-radius:13px}
+#tools button{padding:8px 12px;font-size:14px}
+#tools .on,#target .on,#planes .on,#axes .on,#curvesToggle.on,#freepoint.on{color:white;background:#137b7a}
+button:disabled{opacity:.35;cursor:default}
+aside{width:308px;padding:0 18px 18px}
+aside b,.pill{font-size:13px;color:#147570;font-weight:600}
+aside .bar{border-radius:9px;background:#edf1f2;padding:3px;margin:10px 0}
+.bar button,.toolsrow button{flex:1;font-size:12px;padding:7px 4px;border-radius:7px}
+.toolsrow{gap:7px;margin:9px 0}
+.toolsrow button{background:#eef3f3;color:#176c70}
+#compare{flex:1.55;touch-action:none;user-select:none}
+#compare:active{background:#176c70;color:white}
+#marks{pointer-events:none;position:absolute;width:100%;height:100%;left:0;top:0;overflow:hidden;stroke:none;fill:none}
+#toast{position:absolute;left:50%;bottom:108px;transform:translateX(-50%);background:#203642e8;color:white;padding:9px 14px;font-size:13px;border-radius:10px;text-align:center;pointer-events:none;min-width:200px;max-width:86%;z-index:3}
+#hint{user-select:none}
+.check{display:flex;gap:6px;align-items:center;margin:7px 0;font-size:12px;color:#46606b}
+input{accent-color:#138178!important}
+.work{background:#f4f7f7;border-radius:13px;padding:10px}
+.work .sub{margin-top:2px}
+.pill{background:#e3f4f2;border-radius:7px;padding:4px 7px;font-size:11px}
+#editing label{font-size:12px}
+#editing input{margin:5px 0 8px;display:block}
+#editing output{font:600 13px Arial;color:#186962}
+#readout{color:#067875;font:600 23px/1.4 Arial}
+.dim{border-top:1px solid #e4edec;padding:7px 0;font-size:12px}
+.dim>div+div{font:12px Arial;color:#637582}
+#tools button i{display:none}
+@media(max-width:1130px){header{padding:0 10px;gap:3px}header small{display:none}header button span{display:none}#tools button{padding:8px 9px}nav{top:12px;left:12px}nav button{padding:7px 8px}}
+@media(max-width:930px){aside{width:min(308px,85vw)}#tools button{font-size:13px}nav{left:50%;transform:translateX(-50%)}}
+@media(max-width:735px){header{flex-wrap:wrap;height:93px;min-height:93px;padding:4px 9px;align-content:center;gap:1px}#tools{order:2;flex:0 0 100%;padding:2px}#tools button{flex:1;padding:7px 4px}header button{padding:7px}header .brand{width:29px;height:29px}#tools+.grow{display:none}aside{top:93px}nav button{padding:7px 5px}#hint{font-size:10px}footer button{font-size:11px}}
+@media(max-width:375px){nav button{padding:7px 3px;font-size:11px}footer button{padding:7px 4px}}
+@media(max-height:500px){nav{top:5px}nav button,footer button{padding:4px}#hint{display:none}footer{bottom:4px}#zoom{display:none}}
+
+#chooser{display:flex;gap:2px;padding:3px;background:#eef2f2;border-radius:12px;margin:0 8px}
+#chooser button{padding:7px 11px;font:600 13px Arial,"Microsoft YaHei UI"}
+#chooser .on{background:#147b77;color:white}
+#legends{display:none}
+.multi #legends{display:grid;position:absolute;left:0;bottom:56px;width:100%;grid-template-columns:repeat(2,1fr)}
+#legends button{display:flex;gap:6px;flex-direction:column;padding:9px 0;width:fit-content;justify-self:center}
+#legends strong{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600}
+#legends i{display:grid;place-items:center;width:26px;height:26px;font:700 15px Arial;color:#fff;background:#137975;border-radius:8px}
+#legends em{font:15px Arial;color:#628786}
+#legends span{font-size:13px;color:#176d68}
+#legends small{font-size:13px;color:#64696b}
+.multi #panel,.multi #save,.multi #tools,.multi aside,.multi footer,.multi [data-v=joint]{display:none!important}
+.multi nav{left:50%;transform:translateX(-50%);top:16px}
+.multi #stage{background:linear-gradient(#fcfbf9,#f0ede9 80%,#f9f7f5)}
+.multi #zoom{bottom:20px}
+.multi #hint{font-size:12px;bottom:17px}
+.multi #chooser{position:absolute;left:50%;transform:translateX(-50%);margin:0}
+.multi #chooser button{padding:8px 17px}
+@media(max-width:1240px){header small{display:none}header{gap:5px;padding:0 12px}header button span{display:none}#chooser button{padding:7px 9px}}
+@media(max-width:965px){#tools button{padding:7px}h1{font-size:15px}#chooser{margin:0}header{gap:1px}header .brand{width:27px;height:27px}#tools button svg{display:none}header button{padding:7px}#legends small{display:none}}
+@media(max-width:800px){.multi header{height:92px;min-height:92px;align-content:start;padding:7px 12px}.multi #chooser{top:46px}.multi #chooser button{padding:7px 14px}#chooser button{padding:6px 8px}.multi #legends{bottom:21%}#legends strong{font-size:15px;gap:4px}#legends span{font-size:11px}#legends em{display:none}.multi #hint{font-size:10px}.multi #zoom{display:none}}
+@media(max-width:540px){body:not(.multi) header{min-height:130px;height:130px}body:not(.multi) #chooser{order:1;flex:0 0 100%}body:not(.multi) #chooser button{flex:1}body:not(.multi) aside{top:130px}.multi nav button{padding:6px 5px;font-size:12px}.multi #legends{bottom:23%}#legends span{font-size:10px}}
+@media(max-height:575px){.multi #legends{bottom:6px}.multi #legends small,.multi #hint{display:none}.multi nav{top:5px}#legends strong{font-size:13px}.multi #legends button{padding:3px;gap:2px}}
+
+.multi.stack #legends{inset:56px auto 28px 0;display:grid;width:34%;grid-template-columns:1fr;grid-template-rows:repeat(2,1fr);align-items:center}
+.multi.stack #legends button{display:grid;padding:8px 0;gap:9px}
+.multi.stack #legends strong{justify-content:center;gap:6px}
+.multi.stack #legends span{font-size:11px}
+.multi.stack #legends small{display:none}
+.multi.stack #hint{bottom:9px}
+.multi.stack #zoom{display:none}
+@media(min-width:801px) and (min-height:576px){.multi #legends{bottom:38px}.multi #hint{bottom:10px}.multi #legends button:hover{background:#ffffffb0}}
+#legends i{width:45px}.multi #legends button{gap:4px}.multi #legends small{display:block}.multi #legends strong{font-size:17px}.multi #legends button[data-plan="0"] i{background:#687583}@media(max-width:520px){.multi.stack #legends strong{display:flex;flex-direction:column}.multi.stack #legends span{white-space:normal;line-height:1.7}}@media(max-width:600px){.multi.stack #legends button span{font-size:10px}.multi.stack #legends small{display:none}}@media(max-width:710px){footer{max-width:96%;overflow-x:auto}footer button{padding:8px 6px;font-size:12px}footer button svg,footer i{display:none}footer #spin{display:none}} </style></head>
+<body><header><svg class="brand" viewBox="0 0 26 26"><path stroke="white" d="M11 8L6 2M16 8l4-4M8 8H18Q22 8 23 13L24 18Q25 23 20 23H6Q1 23 2 18L3 13Q4 8 8 8Z"/><path stroke="#6ee6fc" stroke-width="2.8" d="M9 14v3M17 14v3"/></svg><h1>白色小电视 <b>V16-FDM</b></h1><small>FDM螺钉版</small><div hidden id="chooser" style="display:none"></div><div class="grow"></div><div id="tools">
+<button id="ghost" title="切换外壳透明度" data-i="ghost">透明</button><button id="ruler" data-i="ruler">测距</button><button id="cut" data-i="cut">截面</button><button id="shape" data-i="shape">塑形</button></div>
+<div class="grow"></div><button id="reset" title="复位视角与工具，保留造型" data-i="reset"><span>复位</span></button><button id="save" title="导出当前可见模型（GLB）" data-i="save"><span>导出 GLB</span></button><button id="full" data-i="full" title="全屏"></button><button id="panel" data-i="sliders" title="模型部件"><span>面板</span></button></header>
+<main><div id="stage"><canvas></canvas><svg id="marks" xmlns="http://www.w3.org/2000/svg"></svg><div id="toast" hidden></div>
+<nav><button class="on" data-v="iso">立体</button><button data-v="front">正面</button><button data-v="side" title="正投影查看侧面轮廓">侧面</button><button data-v="angle">斜后</button><button data-v="rear">背面</button><button data-v="top">俯视</button><button data-v="feet">支脚</button><button data-v="bottom">仰视</button><button data-v="joint">天线</button></nav>
+<div id="status">正在准备三维模型…</div>
+<footer><button class="on" id="whole" data-i="box">整机</button><button id="board">主板</button><button id="inside">后仓</button><button id="empty">前壳</button><button id="bare">后壳</button><button id="mounted">装板</button><button id="keys">双键</button><button id="explode" data-i="layers">爆炸图</button><i></i><button id="spin" data-i="play">自动旋转</button></footer>
+<div id="legends"></div><div id="zoom"><button id="plus" data-i="plus" title="放大"></button><button id="minus" data-i="minus" title="缩小"></button></div>
+<div id="hint">拖动旋转　·　滚轮或双指缩放　·　点击零件查看</div></div>
+<aside><section><div class="row"><h2><span id="sku">外观工作台</span></h2><div class="grow"></div><span id="res">1.69″ · 20°</span><button id="close" data-i="close" title="关闭"></button></div>
+<div class="specs"><strong id="extents">外形计算中</strong><div class="row"><span>前脚 / 后脚高度</span><b id="spacing"></b></div><div class="row"><span>机身后仰 + 面板内倾</span><b id="tilt"></b></div></div>
+<div class="row options"><span>像素眼睛</span><button class="switch on" id="eyes" aria-label="像素眼睛" aria-pressed="true"></button></div></section>
+<section id="transPane" hidden>
+<div class="row"><h2>透明外壳</h2><b id="alphaVal">23%</b></div><input id="alpha" type="range" min="0" max="85" value="23" aria-label="外壳不透明度"><div class="line"><span>隐藏</span><span>不透明度</span><span>较实</span></div>
+<label class="check"><input id="glass" type="checkbox" checked>同时透过屏幕</label></section>
+<section id="cutPane" hidden><div class="row"><h2>截面</h2><button class="mini" id="flip">反向切除</button></div>
+<div class="bar" id="planes"><button data-axis="0" class="on">X 左右</button><button data-axis="1">Y 上下</button><button data-axis="2">Z 前后</button></div>
+<div class="row"><span>切面偏移</span><b id="cutVal"></b></div><input id="offset" type="range" min="-50" max="50" step=".1" value="0" aria-label="切面偏移"><div class="row"><button class="mini" id="zeroCut">居中</button><button class="mini" id="alignCut">正对截面</button></div>
+<p class="sub">以整机包围盒中心为基准，橙色表示切到的壳壁。可配合测距使用。</p></section>
+<section id="rulerPane" hidden><div class="row"><h2>两点测距</h2><button id="clearDim" class="mini">清空</button></div>
+<div id="readout"></div><div class="sub" id="pickmsg">在零件表面点击起点</div><label class="check"><input type="checkbox" id="through">穿过透明件拾取</label><div id="dims"></div></section>
+<section id="shapePane" hidden>
+<div class="row"><h2>镜像塑形</h2><span class="pill">X 左右联动</span></div>
+<div id="target" class="bar"><button data-shell="0">前壳</button><button data-shell="1" class="on">后壳</button></div>
+<div class="work"><div class="row"><b id="handleName">选择控制点</b><button class="mini" id="freepoint">＋ 自选点</button></div>
+<p class="sub" id="guide">拖动彩色圆点塑形，拖动空白处旋转。按住 Shift 精调。</p>
+<div class="bar" id="axes"><button class="on" data-lock="free">自由</button><button data-lock="0">X</button><button data-lock="1">Y</button><button data-lock="2">Z</button></div>
+<div id="editing"></div><div class="row"><button class="mini" id="clearpt">复位此点</button><button class="mini" id="delpt" hidden>删除此点</button></div></div>
+<div class="row toolsrow"><button id="undo">撤销</button><button id="redo">重做</button><button id="compare">按住看原版</button></div>
+<div class="row"><button class="mini" id="resetShape">恢复初始造型</button><button class="mini" id="curvesToggle">曲面条纹</button></div>
+<div class="row toolsrow"><button id="saveStyle">保存造型</button><button id="loadStyle">载入造型</button><input id="styleFile" type="file" accept=".json" hidden></div>
+<p class="sub">造型自动保存在当前浏览器。可另存 JSON 继续编辑，或导出当前 GLB。电子件位置固定，调整后请用截面检查间隙。</p>
+</section>
+<section id="gap" hidden><div class="row"><h2>分解距离</h2><output id="pct" class="val"></output></div><input type="range" id="dist" min="0" max="100" value="100" aria-label="分解距离"></section>
+<section id="info"><div class="note"><strong id="label"></strong><div class="sub" id="desc"></div><div class="row" id="actions" hidden><button id="only" class="mini">仅看此件</button><button id="clear" class="mini">取消选择</button></div></div></section>
+<section><div class="row"><h2>装配清单</h2><button class="mini" id="all">全部显示</button></div><div class="parts"></div><p class="sub">尺寸单位为 mm。屏幕以外的电子件按建议包络建模，仅作外观参照。</p></section></aside></main>
+<script>/*bundle*/</script></body></html>

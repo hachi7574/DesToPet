@@ -1,0 +1,34 @@
+if not fdm:
+ for side in [-1,1]:
+  for yy in [-1,9]:
+   # broad flexible limb with quarter-circle root and increasing section
+   back-=lr(box(32.05,yy,3.6,7.7,-29.95,-23.6,.35),side)
+   root=[(30.30+1.02*np.sin(t),-28.77-1.02*np.cos(t)) for t in np.linspace(0,np.pi/2,17)]
+   profile=root+[(31.52,-20.18),(31.8,-19.9),(32.49,-19.9),(32.75,-20.16),(32.75,-28.8),(33.1,-29.7),(33.1,-30.6),(30.3,-30.6)]
+   beam=shift(ribbon(profile,6.6),0,yy,0)
+   base=box(31.95,yy,3.5,8.2,-31.65,-29.78,.45)
+   # capsule detent
+   bump=add(*(ball(32.12,yy+k,-21.42,1.12) for k in [-.82,.82]))+shift(cy(0,0,1.12,-.82,.82,64).rotate([90,0,0]),32.12,yy,-21.42)
+   socket=add(*(ball(32.12,yy+k,-21.42,1.32) for k in [-.85,.85]))+shift(cy(0,0,1.32,-.85,.85,64).rotate([90,0,0]),32.12,yy,-21.42)
+   back+=lr(base+beam+bump,side)
+   seat=box(34.4,yy,2.9,8.2,-23.96,-18.8,.3)-socket
+   front+=lr(seat,side)
+else:
+ spoints=[(-32.85,4),(32.85,4)]
+ # seam lands and rounded support webs
+ front+=pair(spoints,2.63,-23.96,-16.3)
+ for side in [-1,1]:
+  front+=lr(box(34.55,4,3.18,4.25,-23.96,-16.3,.52),side)
+  front+=lr(box(35.3,4,1.85,7.5,-23.96,-16.3,.42),side)
+ back+=pair(spoints,2.85,-31.75,-23.96)
+ for side in [-1,1]:
+  back+=lr(box(34.05,4,2.9,4.2,-30.35,-23.96,.6),side)
+ back-=pair(spoints,1.25,-50,-23)
+ back-=pair(spoints,2.45,-55,-29.96)
+ # shear keys, separate from the screw seats
+ for xx in [-12,12]:
+  front+=box(xx,26.7,6,3.55,-23.96,-20.35,.7)
+  back+=box(xx,26.7,6,3.55,-27.3,-23.96,.7)
+  back+=box(xx,26.7,4,1.55,-24.5,-22.16,.55)
+  front-=box(xx,26.7,4.6,2.15,-24.1,-21.85,.72)
+
