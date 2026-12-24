@@ -7,7 +7,7 @@ let variant=1,multi=true
 let style=defaults(),past=[],future=[],before=null
 let dims=[],pin=null
 const overlay=$('#marks'),caps=new T.Group(),plane=new T.Plane(),clipList=[plane]
-const storage=()=> 'minitv.v16.FDM.form.'+variant
+const storage=()=> 'minitv.v16.'+SKU+'.form.'+variant
 scene.add(caps)
 renderer.localClippingEnabled=true
 const meshes=parts.map(p=>p.children[0]),isShell=i=>surfaces.includes(i)

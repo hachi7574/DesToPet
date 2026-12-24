@@ -1,5 +1,5 @@
 import * as T from 'three'
-import data from './model-FDM.json'
+import data from 'assembly-data'
 export const root=new T.Group()
 root.rotation.x=-Math.PI/9
 root.position.set(0,29.8,16.625)

@@ -94,7 +94,7 @@ $('#styleFile').onchange=async e=>{
   if(data.version!=='mini-tv-12-'+variant)throw Error()
   const a=readStyle(data.points)
   remember();style=a;commit();fitId();showPoint();changed();toast('造型已载入，可撤销')
- }catch{toast('请载入当前款式的 V12 造型文件')}
+ }catch{toast('请载入当前款式的 V16 造型文件')}
  e.target.value=''
 }
 const xy=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}

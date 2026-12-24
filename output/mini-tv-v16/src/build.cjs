@@ -1,6 +1,14 @@
-const fs=require('fs')
-const main=fs.readFileSync('app.js','utf8').replace('/*studio*/',()=>['studio.js','uiShape.js','multi.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n'))
-fs.writeFileSync('compiled.js',main)
-require('child_process').execFileSync('./package/esbuild.exe',['compiled.js','--bundle','--alias:three=./package/build/three.module.min.js','--minify','--outfile=bundle.js','--legal-comments=none'])
-const read=f=>fs.readFileSync(f,'utf8')
-fs.writeFileSync('../kit/FDM/白色小电视-V16-FDM-FDM螺钉版.html',read('index.html').replace('/*bundle*/',()=>'/* '+read('package/LICENSE')+' */\n'+read('bundle.js').replace(/<\/script/ig,'<\\/script')))
+const fs = require('fs')
+const {sku,label,html} = require('./variant.cjs')
+const read = file => fs.readFileSync(file,'utf8')
+const source = read('app.js').replace('/*studio*/', () =>
+  ['studio.js','uiShape.js','multi.js'].map(read).join('\n'))
+const result = require('esbuild').buildSync({
+  stdin: {contents:source, resolveDir:process.cwd()},
+  alias: {'assembly-data':'./model-'+sku+'.json'},
+  define: {SKU:JSON.stringify(sku), LABEL:JSON.stringify(label), FDM:String(sku==='FDM')},
+  bundle:true, minify:true, write:false, legalComments:'none'
+})
+const js = '/* '+read('node_modules/three/LICENSE')+' */\n'+result.outputFiles[0].text
+fs.writeFileSync(html, read('index.html').replaceAll('{{sku}}',sku).replaceAll('{{label}}',label)
+  .replace('/*bundle*/',()=>js.replace(/<\/script/ig,'<\\/script')))

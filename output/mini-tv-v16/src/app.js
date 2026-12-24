@@ -1,8 +1,8 @@
 import {plans} from './forms.js'
 import {forms,setPlan} from './sculpt.js'
 import * as T from 'three'
-import {OrbitControls} from './package/examples/jsm/controls/OrbitControls.js'
-import {GLTFExporter} from './package/examples/jsm/exporters/GLTFExporter.js'
+import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
+import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js'
 import {root,specs,parts,spread,state,stripes} from './model.js'
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],V=(...a)=>new T.Vector3(...a)
 
@@ -139,7 +139,7 @@ function update(){
 function about(){
  $('#label').textContent=selected<0?({feet:'一体式圆脚',joint:'天线与斜孔',keys:'双键 · 回弹与限位',board:'主板正面',inside:'后壳内部',bare:'后壳安装位',mounted:'主板固定 · 背视',empty:'前壳内部',whole:'白色小电视',explode:'爆炸图'}[mode]):specs[selected][0]
  if(selected<0&&focus>=0){document.querySelector("#label").textContent=specs[focus][0];document.querySelector("#desc").textContent=specs[focus][1]}else if(selected<0){
-  $('#desc').textContent={feet:'下段为球面，脚根逐渐展宽并平滑融入底壳。前脚 5.4 mm，后脚 '+(variant?'3.4':'5.4')+' mm。',joint:'沿杆轴拔出两根天线，查看 Ø4 插脚和斜孔。两侧均以 Ø6.1 端面贴合。',whole:plans[variant].note+'样机尺寸待试装。',keys:'拖动分解距离可合拢双键。青色为发泡硅胶环，压板外圈限位 0.41 mm。',board:'板厚 1.4 mm，两颗 ST2×6 固定。左侧为 18P 下接候选座，需试插验证。',inside:'Type-C 固定板与喇叭沿后壳中线排列，接口双柱热铆，喇叭用独立压梁热铆。',bare:'左右沉孔用于合壳。此处为热铆后柱身，打印文件保留柱头余量。',mounted:'主板用两颗螺钉固定，电池贴在主板背部平整禁布区，右侧保留易拉胶拉耳。',empty:'四个支点托住主板。两侧螺柱配合后壳沉孔，上缘槽用于定位。',explode:'调整滑杆查看装配关系。位移仅用于分解展示。'}[mode]
+  $('#desc').textContent={feet:'下段为球面，脚根逐渐展宽并平滑融入底壳。前脚 5.4 mm，后脚 '+(variant?'3.4':'5.4')+' mm。',joint:'沿杆轴拔出两根天线，查看 Ø4 插脚和斜孔。两侧均以 Ø6.1 端面贴合。',whole:plans[variant].note+'样机尺寸待试装。',keys:'拖动分解距离可合拢双键。青色为发泡硅胶环，压板外圈限位 0.41 mm。',board:'板厚 1.4 mm，'+(FDM?'两颗 ST2×6 固定':'四个卡扣固定')+'。左侧为 18P 下接候选座，需试插验证。',inside:'Type-C 固定板与喇叭沿后壳中线排列，'+(FDM?'接口双柱热铆，喇叭用独立压梁热铆':'双柱定位，压圈点胶')+'。',bare:''+(FDM?'左右沉孔用于合壳。此处为热铆后柱身，打印文件保留柱头余量。':'四根凸点弹臂扣入前壳凹口。中央承台有两个接口定位柱，下方为声孔与限位框。')+'',mounted:'主板用'+(FDM?'两颗螺钉':'四个边扣')+'固定，电池贴在主板背部平整禁布区，右侧保留易拉胶拉耳。',empty:'四个支点托住主板。'+(FDM?'两侧螺柱配合后壳沉孔，上缘槽用于定位':'两侧的四个内凹座配合后壳弹臂')+'。',explode:'调整滑杆查看装配关系。位移仅用于分解展示。'}[mode]
  }else $('#desc').textContent=specs[selected][1]
  $('#actions').hidden=selected<0
  $$('.part').forEach((row,i)=>{
@@ -181,7 +181,7 @@ function switchMode(m){
  $('#gap h2').textContent=m==='joint'?'天线拔出距离':'分解距离'
  for(const k of modes)$('#'+k).classList.toggle('on',m===k)
  $('#pct').textContent=m==='joint'?'0 mm':'100%';$('#dist').value=m==='joint'?0:100
- const show={board:[8,12,13,14,15,16,17,31,32,35],inside:[1,2,18,19,22,23,26,27,33,34,37,38],keys:[3,4,14,28,29,30],empty:[0],bare:[1],mounted:[0,3,4,5,8,9,10,11,12,13,14,15,16,17,20,21,24,25,28,29,30,31,32,35]}[mode]
+ const show={board:[8,12,13,14,15,16,17,31,32,...(FDM?[35]:[])],inside:[1,2,18,19,22,23,26,27,33,34,...(FDM?[37,38]:[])],keys:[3,4,14,28,29,30],empty:[0],bare:[1],mounted:[0,3,4,5,8,9,10,11,12,13,14,15,16,17,20,21,24,25,28,29,30,31,32,...(FDM?[35]:[])]}[mode]
  if(show){amount=0;parts.forEach((p,i)=>p.visible=show.includes(i))}
  update();view(m==='whole'?'iso':m);about();mobileClose()
 }

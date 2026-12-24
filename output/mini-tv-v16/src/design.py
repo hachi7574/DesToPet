@@ -25,12 +25,13 @@ def screw(p,z,L,rev=False):
  return add(*(shift(s,x,y,z) for x,y in p))
 import sys
 sku=sys.argv[1]
+if sku not in ('SLA','FDM'): raise ValueError(sku)
 fdm=sku=='FDM'
 D,th,cap,code=4,8,1200,'803048'
 mp=[(-26.65,-10.85),(27.15,6.55)]
-kit=Path('../kit')/sku;kit.mkdir(exist_ok=True)
+kit=Path('../kit')/sku;kit.mkdir(parents=True,exist_ok=True)
 
-t=shell(0);front=man(t.vertices,t.faces);b=np.load('back.npz');back=man(b['v'],b['f'])
+t=front_shell();front=man(t.vertices,t.faces);b=np.load('back.npz');back=man(b['v'],b['f'])
 v=b['v'].copy()
 x,y,z=v.T
 def smooth(k):
@@ -250,51 +251,49 @@ if fdm:
  part(38,pair(ears,1.8,-17.3,-16.5),'压梁热铆头 × 2','热铆后形态。避免对振膜及壳体施压。','#c2b5a1',[8,4,-34],True)
 else:
  data[1]['note']='加宽至 6.6 mm，臂根圆弧过渡，长圆凸点配凹槽。'
-for i in [2,18,19,22,23]:
- u=desk(P[i])
- print('rear slide',i,round((desk(back)^add(*(shift(u,0,0,z) for z in range(21)))).volume(),4))
-print('volumes',[(i,round(m.volume()),len(m.decompose())) for i,m in P.items()],flush=True)
-for i in [5,9,10,11,14,16,17]:
- t=read(data[i]);m=man(t.vertices,t.faces)
- if m.status()==mm.Error.NoError:P[i]=m
- else:print('skip',i)
-for i in (8,15,14,13,16,31):
- sw=add(*(shift(P[i],0,0,-z) for z in np.arange(0,22,.5)))
- print("slide",i,round(((front if fdm else front-add(*clips))^sw).volume(),5))
-for i,j in itertools.combinations(sorted(P),2):
+if __name__ == '__main__':
+ for i in [2,18,19,22,23]:
+  u=desk(P[i])
+  print('rear slide',i,round((desk(back)^add(*(shift(u,0,0,z) for z in range(21)))).volume(),4))
+ print('volumes',[(i,round(m.volume()),len(m.decompose())) for i,m in P.items()],flush=True)
+ for i in [5,9,10,11,14,16,17]:
+  t=read(data[i]);m=man(t.vertices,t.faces)
+  if m.status()==mm.Error.NoError:P[i]=m
+  else:print('skip',i)
+ for i in (8,15,14,13,16,31):
+  sw=add(*(shift(P[i],0,0,-z) for z in np.arange(0,22,.5)))
+  print("slide",i,round(((front if fdm else front-add(*clips))^sw).volume(),5))
+ for i,j in itertools.combinations(sorted(P),2):
  
  
- if fdm and (i,j) in [(0,35),(0,36)]:continue
- a,b=P[i],P[j]
- if any(max(x,y)>=min(u,v)-.0001 for x,y,u,v in zip(a.bounding_box()[:3],b.bounding_box()[:3],a.bounding_box()[3:],b.bounding_box()[3:])):continue
- q=a^b
- if q.volume()>.001:print('hit',i,j,round(q.volume(),4),np.round(q.bounding_box(),2),flush=True)
-for i in [0,1,2,19,26]:
- print('clearance',sku,i,round(P[i].min_gap(bat,25),4))
-print('rear',desk(back).bounding_box())
-for i,m in P.items():
- if i in [0,1,3,4,5,6,7,28,37 if fdm else 27]:
-  n=desk(m) if i in [27,37] else raw if i==1 and fdm else m
-  for j,n0 in enumerate(n.decompose()):
-   print('print',i,j,n0.volume())
-   if i in [0,1]:assert len(n.decompose())==1
-   if n0.volume()<.01 or (i==27 and j):continue
-   t=tm(n0.simplify(.0006));t.apply_translation(-t.bounds.mean(axis=0));t.apply_translation([0,0,-t.bounds[0,2]])
-   path=kit/('V16-'+sku+'-'+{0:'front',1:'back',3:'button-A',4:'button-B',5:'knob',6:'antenna-L',7:'antenna-R',27:'keeper-print2',28:'key-guide',37:'speaker-bridge'}[i]+'.stl')
-   t.export(path);f=tr.load(path)
-   print(path,f.is_volume,f.is_watertight,flush=True)
- if i in [5,9,10,11,14,16,17]:continue
- t=tm(m)
- t=tr.graph.smooth_shade(t,angle=np.deg2rad(38))
- blob=np.hstack([t.vertices,t.vertex_normals*32000]).astype('<f4').tobytes()+t.faces.astype('<u4').tobytes()
- data[i].update(count=len(t.vertices),wide=True,data=base64.b64encode(blob).decode())
-Path('model-'+sku+'.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf8')
+  if fdm and (i,j) in [(0,35),(0,36)]:continue
+  a,b=P[i],P[j]
+  if any(max(x,y)>=min(u,v)-.0001 for x,y,u,v in zip(a.bounding_box()[:3],b.bounding_box()[:3],a.bounding_box()[3:],b.bounding_box()[3:])):continue
+  q=a^b
+  if q.volume()>.001:print('hit',i,j,round(q.volume(),4),np.round(q.bounding_box(),2),flush=True)
+ for i in [0,1,2,19,26]:
+  print('clearance',sku,i,round(P[i].min_gap(bat,25),4))
+ print('rear',desk(back).bounding_box())
+ for i,m in P.items():
+  if i in [0,1,3,4,5,6,7,28,37 if fdm else 27]:
+   n=desk(m) if i in [27,37] else raw if i==1 and fdm else m
+   for j,n0 in enumerate(n.decompose()):
+    print('print',i,j,n0.volume())
+    if i in [0,1]:assert len(n.decompose())==1
+    if n0.volume()<.01 or (i==27 and j):continue
+    t=tm(n0.simplify(.0006));t.apply_translation(-t.bounds.mean(axis=0));t.apply_translation([0,0,-t.bounds[0,2]])
+    path=kit/('V16-'+sku+'-'+{0:'front',1:'back',3:'button-A',4:'button-B',5:'knob',6:'antenna-L',7:'antenna-R',27:'keeper-print2',28:'key-guide',37:'speaker-bridge'}[i]+'.stl')
+    t.export(path);f=tr.load(path)
+    print(path,f.is_volume,f.is_watertight,flush=True)
+  if i in [5,9,10,11,14,16,17]:continue
+  t=tm(m)
+  t=tr.graph.smooth_shade(t,angle=np.deg2rad(38))
+  blob=np.hstack([t.vertices,t.vertex_normals*32000]).astype('<f4').tobytes()+t.faces.astype('<u4').tobytes()
+  data[i].update(count=len(t.vertices),wide=True,data=base64.b64encode(blob).decode())
+ Path('model-'+sku+'.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf8')
 
 
-if fdm:
- t=tm(alt.simplify(.0006));t.apply_translation(-t.bounds.mean(axis=0));t.apply_translation([0,0,-t.bounds[0,2]])
- t.export(kit/'ALT-front-insert.stl')
- print('RAW',len(raw.decompose()),'ALT',len(alt.decompose()))
-
-
-
+ if fdm:
+  t=tm(alt.simplify(.0006));t.apply_translation(-t.bounds.mean(axis=0));t.apply_translation([0,0,-t.bounds[0,2]])
+  t.export(kit/'ALT-front-insert.stl')
+  print('RAW',len(raw.decompose()),'ALT',len(alt.decompose()))

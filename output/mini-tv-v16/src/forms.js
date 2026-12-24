@@ -1,7 +1,7 @@
 import * as T from 'three'
 export const plans=[
  {id:'V11',name:'等高脚',x:16.5,d:5.95,r:10.94,pad:2.8,back:32.42,note:'前后脚均为 5.4 mm，面板内倾 20°。'},
- {id:'V16-FDM',name:'FDM螺钉版',x:16.5,d:5.95,r:10.94,pad:2.8,back:32.42,note:'64 mm 机深 · 803048 电池。双螺钉合壳，双螺钉装板。后仓查看热铆压梁。'}
+ {id:'V16-'+SKU,name:LABEL,x:16.5,d:5.95,r:10.94,pad:2.8,back:32.42,note:'64 mm 机深 · 803048 电池。'+(FDM?'双螺钉合壳，双螺钉装板。后仓查看热铆压梁。':'四处加宽弹臂，圆角过渡，长圆凸点。')}
 ]
 const rear={r:9.92,pad:2.38},lowRear={r:8.7,pad:2.10}
 const c=Math.cos(Math.PI/9),s=Math.sin(Math.PI/9)
